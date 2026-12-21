@@ -106,6 +106,11 @@ export default function Page(){
     busy:tr('Too many requests. Wait a minute before pairing again.','बहुत ज़्यादा कोशिशें हुईं। एक मिनट बाद फिर पेयर करें।'),
     network:tr('Can’t reach the pairing service. Check the internet connection on both devices.','दोनों डिवाइस पर इंटरनेट कनेक्शन जाँचें।'),
     closed:tr('The other device cancelled or the code expired.','दूसरे डिवाइस ने रद्द किया या कोड की अवधि खत्म हुई।'),
+    unsupported:tr('This browser does not support WebRTC. Open Glide directly in Chrome, Edge or Safari.','इस ब्राउज़र में WebRTC उपलब्ध नहीं है। Glide को सीधे Chrome, Edge या Safari में खोलें।'),
+    restricted:tr('This browser blocked the WebRTC session. Try a supported browser on your own device.','इस ब्राउज़र ने WebRTC कनेक्शन रोका। अपने डिवाइस के ब्राउज़र में खोलें।'),
+    noRoute:tr('This browser found no local WebRTC address. Open Glide on your own PC and phone using the same home Wi-Fi. Managed browsers may block direct connections.','ब्राउज़र को लोकल WebRTC पता नहीं मिला। अपना PC और फ़ोन एक ही घर के Wi-Fi से जोड़ें और अपने ब्राउज़र में Glide खोलें।'),
+    offer:tr('The PC browser could not start WebRTC. Open Glide in a current desktop browser and pair again.','PC पर WebRTC शुरू नहीं हुआ। अपडेटेड डेस्कटॉप ब्राउज़र में फिर पेयर करें।'),
+    answer:tr('The devices could not agree on a WebRTC connection. Update both browsers and pair again.','डिवाइस में WebRTC कनेक्शन नहीं बना। दोनों ब्राउज़र अपडेट करके फिर पेयर करें।'),
     rtc:tr('No direct link. Use Chrome or Edge on the PC, join the same Wi-Fi, and check that the network allows devices to talk to each other.','एक ही Wi-Fi पर जुड़ें। PC पर Chrome या Edge में खोलें। गेस्ट नेटवर्क पर डिवाइस अलग हो सकते हैं।'),
     lost:tr('The other device stopped responding. Keep both tabs open.','दूसरे डिवाइस का कनेक्शन टूट गया। दोनों टैब खुले रखें।'),
     ended:tr('Your session is over. Pair again to reconnect.','सेशन खत्म हो गया। दोबारा पेयर करें।')

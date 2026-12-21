@@ -151,3 +151,23 @@ test('Repeated public code attempts are limited without affecting another source
   assert.equal((await api(pagesOrigin,p,'192.0.2.22')).status,429)
   assert.equal((await api(pagesOrigin,p,'192.0.2.23')).status,404)
 })
+
+test('A browser with no local WebRTC address cannot start a control session',async()=>{
+  const before=globalThis.RTCPeerConnection
+  const result={}
+  const h=new Link('host',x=>Object.assign(result,x))
+  try{
+    globalThis.RTCPeerConnection=class {
+      iceGatheringState='complete'
+      createDataChannel(){return {readyState:'connecting'}}
+      async createOffer(){return {type:'offer',sdp:'v=0'}}
+      async setLocalDescription(sdp){this.localDescription=sdp}
+      close(){}
+    }
+    h.verify='1234'
+    await h.approve(false)
+    assert.equal(result.phase,'ended')
+    assert.equal(result.reason,'noRoute')
+    assert.equal(result.control,false)
+  }finally{h.close();globalThis.RTCPeerConnection=before}
+})
