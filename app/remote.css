@@ -1,0 +1,56 @@
+.remote{margin:0 auto;width:min(92%,535px);padding:18px 0 max(18px,env(safe-area-inset-bottom));min-height:100dvh}
+.remoteTitle{gap:10px}
+.remoteTitle img{width:32px}
+.remoteTitle h2{font-size:1.22rem}
+.remoteTitle small{color:var(--lav);font-size:.85rem}
+.remote header>.row:last-child{gap:10px}
+.disconnect,.rTabs button,.mouseKeys button,.keygrid button,.mediaKeys button,.typeLine button,.sizeToggle,.playScreen{display:flex;align-items:center;justify-content:center;gap:8px;font-size:.95rem;border-radius:13px;background:#222230;border:1px solid #393949;min-height:50px}
+.disconnect{color:#ffacb1;background:#311f29;border:1px solid #61353f;padding:0 13px;min-height:39px;border-radius:22px}
+.remoteBody{margin-top:19px;display:grid;gap:17px;grid-template-columns:minmax(0,1fr)}
+.view{position:relative;aspect-ratio:16/9;width:100%;background:#030306;border-radius:17px;overflow:hidden;touch-action:manipulation;user-select:none}
+.view.big{position:fixed;inset:0;width:100%;height:100dvh;border-radius:0;z-index:10;display:grid;place-items:center}
+.view video{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.sizeToggle{position:absolute;top:10px;right:10px;min-height:40px;width:40px;background:#0a091bd9;border-color:#ffffff42;z-index:1}
+.sizeToggle svg{width:17px}
+.playScreen{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);padding:8px 20px}
+.sample{position:relative;overflow:hidden;aspect-ratio:16/9;width:min(100%,177.77dvh);background:radial-gradient(ellipse 80% 110% at 8% 122%,#201748 30%,#7350c9 44%,#cd9aff 47%,#7548dc 50%,#251861 56%,transparent 60%),radial-gradient(ellipse 90% 110% at 89% -15%,#252563 25%,#9456eb 50%,#e9c4ff 56%,#6b3dd1 57%,#241456 75%,#1c1541);font-size:clamp(.79rem,2.9vw,.94rem)}
+.sampleNote,.rightMenu{position:absolute;width:60%;height:48%;background:#f5f2ff;color:#352c4b;border-radius:9px;overflow:hidden;box-shadow:0 5px 15px #0003}
+.sampleNote b,.sampleBar{display:flex;align-items:center;gap:6px;padding:5px 9px;font-size:.85em;background:#e3dff2}
+.sampleNote div{padding:6px 9px;white-space:pre-wrap;overflow-wrap:anywhere}
+.sampleNote i{display:inline-block;background:#6844ba;width:1px;height:1em;vertical-align:middle}
+.sampleCursor{position:absolute;fill:#fff;stroke:#16172a;stroke-width:1.4;transform:translate(-3px,-3px);width:22px;height:22px;filter:drop-shadow(1px 2px 2px #08051b66);pointer-events:none}
+.sampleCursor.held{fill:#ecb5ff}
+.sampleBar{position:absolute;bottom:0;left:0;width:100%;color:white;background:#14102edb;gap:7px}
+.sampleBar span{margin-right:auto}
+.sampleBar svg{width:14px;height:14px}
+.sampleBar svg:last-of-type{margin-left:10px}
+.rightMenu{width:auto;height:auto;font-size:.9em;padding:7px 11px;line-height:1.6;border:1px solid #ccc}
+.rTabs,.mouseKeys,.mediaKeys>div{display:flex;align-items:center;gap:7px}
+.rTabs{padding:5px;border:1px solid #2e2e3a;border-radius:16px;margin-bottom:14px;background:#11111a}
+.rTabs button{flex:1;min-height:45px;border-color:transparent;color:#aaa8bb;background:none;font-size:.91rem;gap:6px;border-radius:11px;padding:0 6px}
+.rTabs button[aria-pressed=true],.mouseKeys .held{background:#3a2c58;color:#d9c8ff;border-color:#60488c}
+.rTabs svg,.mouseKeys svg,.keygrid svg{width:19px;height:19px}
+.pad{height:clamp(207px,calc(100dvh - 490px),390px);background:radial-gradient(#49485999 1px,transparent 1px) 0 0/17px 17px,#1b1b26;border-radius:19px;border:1px solid #383848;display:flex;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;overflow:hidden;cursor:crosshair}
+.pad>div{display:flex;flex-direction:column;flex:1;align-items:center;justify-content:center;gap:8px;color:#b7b2cb;pointer-events:none}
+.pad>div svg{color:var(--lav);margin-bottom:4px}
+.pad>div small{text-align:center;font-size:.84rem}
+.pad .scrollStripe{pointer-events:auto;width:46px;flex:none;border-left:1px solid #ffffff12;background:#12121aa6}
+.scrollStripe svg{width:19px}
+.mouseKeys{margin-top:11px;gap:10px}
+.mouseKeys button,.mediaKeys button{flex:1;min-height:56px}
+.mouseKeys button:nth-child(2){flex:0 0 56px}
+.mouseKeys button:active,.keygrid button:active,.mediaKeys button:active{background:#4b386f}
+.remoteTip,.controls p{text-align:center;font-size:.88rem;margin:17px auto 0;max-width:410px}
+.controls p{font-size:.96rem}
+.typeLine{display:flex;align-items:stretch;margin:15px 0;gap:7px}
+.typeLine textarea{background:#1e1d2a;flex:1;min-width:0;border:1px solid #474656;padding:12px;border-radius:14px;resize:vertical}
+.typeLine .send,.mediaKeys>div:first-of-type button:nth-child(2){background:var(--lav);color:#211734;min-width:59px}
+.keygrid{display:grid;gap:8px;grid-template-columns:repeat(4,1fr)}
+.mediaKeys>div{margin:12px 0 26px}
+.mediaKeys button{min-height:74px}
+.locked{text-align:center;background:var(--card);padding:26px 18px;border-radius:20px;border:1px solid var(--edge)}
+.locked svg{color:var(--lav);margin:0 auto 12px}
+.locked p{margin:10px 0 14px}
+.locked strong{font-size:1.6rem;letter-spacing:.18em;color:var(--lav)}
+@media(min-width:850px){.remote{width:min(91%,1140px);padding-top:5vh}.remoteBody{display:flex;align-items:center;margin-top:6vh;gap:32px}.view{width:55%}.view+.controls,.view+.locked{flex:1}.controls,.locked{min-width:335px;width:min(100%,480px);margin:0 auto}.pad{height:295px}.remoteTip{margin:32px auto}}
+@media(max-width:400px){.rTabs{gap:3px}.rTabs button{font-size:.82rem;gap:4px}.rTabs svg{width:16px}.remoteTitle img{display:none}.pad>div small{font-size:.79rem}}

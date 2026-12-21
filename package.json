@@ -1,0 +1,16 @@
+{
+  "name": "glide-pc-remote",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "An installable phone remote for an attended Windows PC",
+  "engines": {"node": ">=24"},
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:pages": "node scripts/build.mjs pages",
+    "test": "node --test tests/*.test.mjs",
+    "icons": "node scripts/mobile-icons.mjs"
+  },
+  "dependencies": {"lucide-react":"1.31.0","react":"19.2.6","react-dom":"19.2.6"},
+  "devDependencies": {"esbuild":"0.28.0","sharp":"0.35.4"}
+}

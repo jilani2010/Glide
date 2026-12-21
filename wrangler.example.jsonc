@@ -1,0 +1,14 @@
+{
+  "name": "glide-remote",
+  "main": "server/worker.js",
+  "compatibility_date": "2026-05-15",
+  "assets": { "directory": "./dist", "binding": "ASSETS" },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "glide-pairing",
+      "database_id": "REPLACE_WITH_YOUR_DATABASE_ID",
+      "migrations_dir": "./drizzle"
+    }
+  ]
+}
