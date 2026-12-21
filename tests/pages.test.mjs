@@ -9,6 +9,8 @@ test('Pages assets and installed app resolve inside /Glide/',()=>{
   for(const match of text.matchAll(/(?:href|src)="([^"]+)"/g)){
     const target=new URL(match[1],root)
     assert.ok(target.href.startsWith(root))
+    if(/glide\.(js|css)$/.test(target.pathname))assert.match(target.search,/^\?v=[a-f0-9]{12}$/)
+    target.search=''
     assert.ok(existsSync('docs/'+target.href.slice(root.length)))
   }
   const manifest=JSON.parse(readFileSync('docs/glide.webmanifest'))

@@ -1,4 +1,5 @@
 import {build} from 'esbuild'
+import {createHash} from 'node:crypto'
 import {mkdir,cp,readFile,writeFile} from 'node:fs/promises'
 import {renderToStaticMarkup} from 'react-dom/server'
 import {createElement} from 'react'
@@ -21,6 +22,10 @@ const built=await build({...opts,platform:'node',packages:'external',entryPoints
 const shellSource=built.outputFiles[0].text.replace('from "react/jsx-runtime"','from "'+import.meta.resolve('react/jsx-runtime')+'"')
 const {default:Layout,metadata}=await import('data:text/javascript;base64,'+Buffer.from(shellSource).toString('base64'))
 const shell=renderToStaticMarkup(createElement(Layout,null,createElement('div',{id:'glide'})))
+const versioned=async name=>{
+  const bytes=await readFile(out+'/'+name)
+  return './'+name+'?v='+createHash('sha256').update(bytes).digest('hex').slice(0,12)
+}
 const header=[
   '<meta charset="utf-8">',
   '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">',
@@ -32,8 +37,8 @@ const header=[
   '<meta name="description" content="'+metadata.description+'">',
   '<link rel="icon" href="./favicon.svg">',
   '<link rel="apple-touch-icon" href="./apple-touch-icon.png">',
-  '<link rel="stylesheet" href="./glide.css">',
-  '<script type="module" src="./glide.js"></script>'
+  '<link rel="stylesheet" href="'+await versioned('glide.css')+'">',
+  '<script type="module" src="'+await versioned('glide.js')+'"></script>'
 ].join('\n')
 await emit('index.html','<!doctype html>\n'+shell.replaceAll('href="/','href="./').replaceAll('src="/','src="./')
   .replace('<head>','<head>\n'+header+'\n').replace('</body>','<noscript>Enable JavaScript to connect your devices.</noscript></body>')+'\n')
